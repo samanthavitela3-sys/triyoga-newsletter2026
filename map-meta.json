@@ -1,0 +1,108 @@
+{
+  "width": 1000,
+  "height": 500,
+  "europe": {
+    "x": 458,
+    "y": 74,
+    "w": 142,
+    "h": 112
+  },
+  "pins": [
+    {
+      "id": "canada",
+      "label": "Canada",
+      "lon": -96,
+      "lat": 58,
+      "x": 233.3,
+      "y": 91.5
+    },
+    {
+      "id": "usa",
+      "label": "United States",
+      "lon": -98,
+      "lat": 39,
+      "x": 227.8,
+      "y": 158.5
+    },
+    {
+      "id": "ireland",
+      "label": "Ireland",
+      "lon": -8,
+      "lat": 53.3,
+      "x": 477.8,
+      "y": 108.1
+    },
+    {
+      "id": "uk",
+      "label": "England / UK",
+      "lon": -2.2,
+      "lat": 53.2,
+      "x": 493.9,
+      "y": 108.5
+    },
+    {
+      "id": "germany",
+      "label": "Germany",
+      "lon": 10.4,
+      "lat": 51.2,
+      "x": 528.9,
+      "y": 115.5
+    },
+    {
+      "id": "switzerland",
+      "label": "Switzerland",
+      "lon": 8.2,
+      "lat": 46.8,
+      "x": 522.8,
+      "y": 131
+    },
+    {
+      "id": "austria",
+      "label": "Austria",
+      "lon": 14.4,
+      "lat": 47.6,
+      "x": 540,
+      "y": 128.2
+    },
+    {
+      "id": "greece",
+      "label": "Greece",
+      "lon": 22.5,
+      "lat": 39.2,
+      "x": 562.5,
+      "y": 157.7
+    },
+    {
+      "id": "india",
+      "label": "India",
+      "lon": 79,
+      "lat": 22.5,
+      "x": 719.4,
+      "y": 216.5
+    },
+    {
+      "id": "taiwan",
+      "label": "Taiwan",
+      "lon": 121,
+      "lat": 23.7,
+      "x": 836.1,
+      "y": 212.3
+    },
+    {
+      "id": "korea",
+      "label": "South Korea",
+      "lon": 127.8,
+      "lat": 36.4,
+      "x": 855,
+      "y": 167.6
+    },
+    {
+      "id": "japan",
+      "label": "Japan",
+      "lon": 138.2,
+      "lat": 36.5,
+      "x": 883.9,
+      "y": 167.3
+    }
+  ]
+}

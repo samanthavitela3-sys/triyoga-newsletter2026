@@ -1,0 +1,819 @@
+const NAV_IDS = [
+  "glance",
+  "january-march",
+  "apr-may",
+  "europe",
+  "golden-jubilee",
+  "sep-oct",
+  "nov-dec",
+  "milestones",
+];
+
+const HIGHLIGHTS = {
+  canada: "Dattaji tour: Niagara Falls, Ontario (Aug 13–15) and Erin, Ontario (Aug 19–23)",
+  usa: "SoHum retreats in Kentucky (Mar 28–29, May 8–10, Sep 23–27); Dattaji’s tour in Austin, Texas (Jul 6–8); Houston, Texas (Jul 9–12); Allen, Texas, Guru Purnima program (Jul 24–Aug 3); and Fremont, California (Aug 7–9)",
+  ireland: "Dattaji tour: Dublin (Jun 14–16) and Music for Meditation (Jun 16)",
+  uk: "Dattaji tour: London (Jun 17–18). Southern England Crop Circle Yatra (Jun 17)",
+  germany: "Bad Meinberg TriYoga retreat (Jun 19–25)",
+  switzerland: "Zurich TriYoga retreat (Jun 26–28); Matterhorn (Jun 29); Dattaji tour: Basel (Aug 28–30) and Music for Meditation (Aug 30)",
+  austria: "Vienna TriYoga retreat (Jul 3–5)",
+  greece: "Dattaji tour: Kaliji’s first visit to Greece (Apr 21–28)",
+  india: "New Delhi Music for Meditation (Apr 19), the 40th India yatra (May 24–31), Yogini Siromani honor and 2027 Brand Ambassador for the Global Wellbeing Confluence / AYUSH TV interview (Oct 17)",
+  taiwan: "Keynote at the 42nd OKIDO International Autumn Festival at Sun Moon Lake (Oct 9–11)",
+  korea: "Inauguration of Seoul TriYoga Ashrama (Dec 5)",
+  japan: "Nara TriYoga retreat (Nov 27–29)",
+};
+
+const EUROPE_IDS = new Set(["ireland", "uk", "germany", "switzerland", "austria", "greece"]);
+
+const CHIP_ORDER = [
+  "usa",
+  "india",
+  "greece",
+  "ireland",
+  "uk",
+  "germany",
+  "switzerland",
+  "austria",
+  "canada",
+  "taiwan",
+  "japan",
+  "korea",
+];
+
+const ISO_TO_ID = {
+  CA: "canada",
+  US: "usa",
+  IE: "ireland",
+  GB: "uk",
+  DE: "germany",
+  CH: "switzerland",
+  AT: "austria",
+  GR: "greece",
+  IN: "india",
+  TW: "taiwan",
+  KR: "korea",
+  JP: "japan",
+};
+
+const state = {
+  meta: null,
+  view: "world",
+  activePin: null,
+};
+
+function $(selector, root = document) {
+  return root.querySelector(selector);
+}
+
+function $all(selector, root = document) {
+  return [...root.querySelectorAll(selector)];
+}
+
+function navOffset() {
+  const nav = $(".site-nav");
+  return (nav ? nav.getBoundingClientRect().height : 64) + 12;
+}
+
+function revealNavLink(link) {
+  const bar = link?.parentElement;
+  if (!bar || !link) return;
+  const left = link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2;
+  bar.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+}
+
+function scrollToSection(id, updateHash = true) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  const top = section.getBoundingClientRect().top + window.scrollY - navOffset();
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  if (updateHash) history.pushState(null, "", `#${id}`);
+}
+
+function setupNav() {
+  const links = $all(".nav-inner a");
+  const sections = NAV_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+
+  let activeId = null;
+  const setActive = (id) => {
+    links.forEach((link) => {
+      const on = link.getAttribute("href") === `#${id}`;
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+    if (id && id !== activeId) {
+      activeId = id;
+      const current = links.find((link) => link.getAttribute("href") === `#${id}`);
+      revealNavLink(current);
+    }
+  };
+
+  const updateActive = () => {
+    const marker = navOffset() + 28;
+    let current = sections[0]?.id;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= marker) current = section.id;
+    }
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+    if (atBottom && sections.length) current = sections[sections.length - 1].id;
+    if (current) setActive(current);
+  };
+
+  window.addEventListener("scroll", updateActive, { passive: true });
+  window.addEventListener("resize", updateActive);
+  updateActive();
+
+  links.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const id = link.getAttribute("href").slice(1);
+      scrollToSection(id);
+      setActive(id);
+      revealNavLink(link);
+    });
+  });
+
+  $all('a[href^="#"]').forEach((link) => {
+    if (link.closest(".nav-inner")) return;
+    link.addEventListener("click", (event) => {
+      const id = link.getAttribute("href").slice(1);
+      if (!document.getElementById(id)) return;
+      event.preventDefault();
+      scrollToSection(id);
+    });
+  });
+
+  if (location.hash) {
+    const id = location.hash.slice(1);
+    if (document.getElementById(id)) {
+      requestAnimationFrame(() => scrollToSection(id, false));
+    }
+  }
+}
+
+function setupBackToTop() {
+  const button = $(".to-top");
+  const onScroll = () => {
+    button.classList.toggle("is-visible", window.scrollY > 560);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  button.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  onScroll();
+}
+
+function setupLightbox() {
+  const box = $("#lightbox");
+  const image = $("#lightbox-image");
+  const caption = $("#lightbox-caption");
+  const closeBtn = $(".lightbox-close");
+  const zoomBtn = $(".lightbox-zoom");
+  const controls = $(".lightbox-controls");
+  const prevBtn = $(".lightbox-prev");
+  const nextBtn = $(".lightbox-next");
+  const counter = $("#lightbox-counter");
+  let lastFocus = null;
+  let zoomed = false;
+  let gallery = [];
+  let galleryIndex = 0;
+  let swipe = null;
+
+  const compact = () => window.innerWidth <= 700;
+  const canNavigate = () => gallery.length > 1;
+
+  const applyZoom = () => {
+    box.classList.toggle("is-zoomed", zoomed);
+    zoomBtn.hidden = !compact();
+    zoomBtn.textContent = zoomed ? "Fit photo" : "Enlarge";
+    zoomBtn.setAttribute("aria-pressed", zoomed ? "true" : "false");
+    image.style.width = "";
+    if (!zoomed || !compact() || !image.naturalWidth) return;
+    const portrait = image.naturalHeight >= image.naturalWidth;
+    const width = portrait
+      ? Math.min(image.naturalWidth, Math.round(window.innerWidth * 1.7))
+      : Math.min(image.naturalWidth, Math.round(window.innerWidth * 2.4));
+    image.style.width = `${Math.max(width, window.innerWidth - 16)}px`;
+    box.scrollTo({ left: 0, top: 0 });
+  };
+
+  const syncNav = () => {
+    const multi = canNavigate();
+    controls.hidden = !multi;
+    box.classList.toggle("has-nav", multi);
+    if (!multi) {
+      counter.textContent = "";
+      return;
+    }
+    counter.textContent = `${galleryIndex + 1} / ${gallery.length}`;
+  };
+
+  const setCaption = (captionText) => {
+    caption.replaceChildren();
+    if (!captionText) {
+      caption.hidden = true;
+      return;
+    }
+    const pattern = /<\/?em>/gi;
+    let last = 0;
+    let emphasis = null;
+    let match;
+    while ((match = pattern.exec(captionText))) {
+      const text = captionText.slice(last, match.index);
+      if (text) (emphasis || caption).appendChild(document.createTextNode(text));
+      if (match[0].toLowerCase() === "<em>") {
+        emphasis = document.createElement("em");
+        caption.appendChild(emphasis);
+      } else {
+        emphasis = null;
+      }
+      last = match.index + match[0].length;
+    }
+    const tail = captionText.slice(last);
+    if (tail) (emphasis || caption).appendChild(document.createTextNode(tail));
+    caption.hidden = false;
+  };
+
+  const showPhoto = (button) => {
+    zoomed = false;
+    image.src = button.dataset.full;
+    image.alt = button.dataset.alt || "";
+    const captionText = button.hasAttribute("data-caption")
+      ? button.dataset.caption
+      : (button.dataset.alt || "");
+    setCaption(captionText);
+    syncNav();
+    applyZoom();
+  };
+
+  const close = () => {
+    box.hidden = true;
+    zoomed = false;
+    gallery = [];
+    galleryIndex = 0;
+    swipe = null;
+    box.classList.remove("is-zoomed", "has-nav");
+    controls.hidden = true;
+    counter.textContent = "";
+    image.removeAttribute("src");
+    image.alt = "";
+    caption.replaceChildren();
+    caption.hidden = true;
+    image.style.width = "";
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  };
+
+  const open = (button) => {
+    lastFocus = button;
+    const collage = button.closest(".collage");
+    gallery = collage ? $all(".photo-open", collage) : [button];
+    galleryIndex = Math.max(0, gallery.indexOf(button));
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    showPhoto(button);
+    closeBtn.focus();
+  };
+
+  const step = (delta) => {
+    if (!canNavigate()) return;
+    galleryIndex = (galleryIndex + delta + gallery.length) % gallery.length;
+    showPhoto(gallery[galleryIndex]);
+  };
+
+  const toggleZoom = () => {
+    if (!compact()) return;
+    zoomed = !zoomed;
+    applyZoom();
+  };
+
+  image.addEventListener("load", applyZoom);
+  window.addEventListener("resize", applyZoom);
+  image.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleZoom();
+  });
+  zoomBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleZoom();
+  });
+
+  $all(".photo-open").forEach((button) => {
+    button.addEventListener("click", () => open(button));
+  });
+
+  prevBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    step(-1);
+  });
+  nextBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    step(1);
+  });
+
+  closeBtn.addEventListener("click", close);
+  box.addEventListener("click", (event) => {
+    if (event.target === box) close();
+  });
+
+  box.addEventListener("touchstart", (event) => {
+    if (box.hidden || zoomed || !canNavigate() || event.touches.length !== 1) {
+      swipe = null;
+      return;
+    }
+    if (event.target.closest("button")) {
+      swipe = null;
+      return;
+    }
+    const touch = event.touches[0];
+    swipe = { x: touch.clientX, y: touch.clientY };
+  }, { passive: true });
+
+  box.addEventListener("touchend", (event) => {
+    if (!swipe || zoomed || !canNavigate()) {
+      swipe = null;
+      return;
+    }
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipe.x;
+    const dy = touch.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+    step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  document.addEventListener("keydown", (event) => {
+    if (box.hidden) return;
+    if (event.key === "Escape") close();
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      step(-1);
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      step(1);
+    }
+    if (event.key === "Tab") {
+      const stops = [prevBtn, nextBtn, zoomBtn, closeBtn].filter((el) => !el.hidden && !el.closest("[hidden]"));
+      const index = stops.indexOf(document.activeElement);
+      event.preventDefault();
+      const next = event.shiftKey
+        ? stops[(index - 1 + stops.length) % stops.length]
+        : stops[(index + 1) % stops.length];
+      next.focus();
+    }
+  });
+}
+
+function currentViewBox() {
+  const { width, height, europe } = state.meta;
+  if (state.view === "europe") {
+    return { x: europe.x, y: europe.y, w: europe.w, h: europe.h };
+  }
+  return { x: 0, y: 0, w: width, h: height };
+}
+
+function placePins() {
+  const stage = $(".map-stage");
+  const view = currentViewBox();
+  stage.classList.toggle("is-europe", state.view === "europe");
+
+  $all(".map-pin").forEach((pin) => {
+    const data = state.meta.pins.find((item) => item.id === pin.dataset.id);
+    const left = ((data.x - view.x) / view.w) * 100;
+    const top = ((data.y - view.y) / view.h) * 100;
+    const europeOnly = EUROPE_IDS.has(data.id);
+    const visible = state.view === "europe" ? europeOnly : true;
+    pin.hidden = !visible;
+    pin.style.left = `${left}%`;
+    pin.style.top = `${top}%`;
+  });
+
+  if (state.activePin) showTip(state.activePin);
+  else hideTip();
+}
+
+function syncCountryHighlight(id) {
+  $all(".map-stage .country.is-visited").forEach((path) => {
+    path.classList.toggle("is-active", ISO_TO_ID[path.dataset.iso] === id);
+  });
+  $all(".country-chips button").forEach((button) => {
+    button.setAttribute("aria-pressed", button.dataset.id === id ? "true" : "false");
+  });
+  $all(".map-pin").forEach((pin) => {
+    pin.classList.toggle("is-active", pin.dataset.id === id);
+  });
+}
+
+function hideTip() {
+  const tip = $(".map-tip");
+  tip.hidden = true;
+  $all(".map-pin").forEach((pin) => {
+    pin.setAttribute("aria-expanded", "false");
+    pin.dataset.locked = "false";
+  });
+  state.activePin = null;
+  syncCountryHighlight(null);
+}
+
+function showTip(pin) {
+  const tip = $(".map-tip");
+  const id = pin.dataset.id;
+  const data = state.meta.pins.find((item) => item.id === id);
+  tip.hidden = false;
+  tip.querySelector("strong").textContent = data.label;
+  tip.querySelector("span").textContent = HIGHLIGHTS[id];
+  $all(".map-pin").forEach((item) => {
+    item.setAttribute("aria-expanded", item === pin ? "true" : "false");
+  });
+  state.activePin = pin;
+  syncCountryHighlight(id);
+}
+
+async function setupMap() {
+  const stage = $(".map-stage");
+  const pinsLayer = $(".map-pins");
+  const chips = $(".country-chips");
+
+  const [svgText, meta] = await Promise.all([
+    fetch("map.svg").then((res) => res.text()),
+    fetch("map-meta.json").then((res) => res.json()),
+  ]);
+
+  state.meta = meta;
+  stage.insertAdjacentHTML("afterbegin", svgText);
+
+  meta.pins.forEach((pin) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `map-pin${EUROPE_IDS.has(pin.id) ? " is-europe" : ""}`;
+    button.dataset.id = pin.id;
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", `${pin.label}. ${HIGHLIGHTS[pin.id]}`);
+    button.innerHTML = `<svg class="tri" viewBox="0 0 18 16" aria-hidden="true"><polygon points="9,1.2 16.6,14.6 1.4,14.6"></polygon></svg><span class="pin-label"></span>`;
+    button.querySelector(".pin-label").textContent = pin.label;
+    pinsLayer.appendChild(button);
+  });
+
+  const pinsById = new Map(meta.pins.map((pin) => [pin.id, pin]));
+  CHIP_ORDER.forEach((id) => {
+    const pin = pinsById.get(id);
+    if (!pin) return;
+    const chip = document.createElement("li");
+    chip.innerHTML = `<button type="button" data-id="${pin.id}" aria-pressed="false">▲ ${pin.label}</button>`;
+    chips.appendChild(chip);
+  });
+
+  const svg = $("svg", stage);
+  const applyView = () => {
+    const view = currentViewBox();
+    svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+    placePins();
+  };
+
+  $all(".map-toggle button").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.view = button.dataset.view;
+      $all(".map-toggle button").forEach((item) => {
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      });
+      hideTip();
+      applyView();
+    });
+  });
+
+  let lockedScroll = null;
+  const rememberScroll = () => {
+    lockedScroll = { left: window.scrollX, top: window.scrollY };
+  };
+  const holdScroll = () => {
+    if (!lockedScroll) return;
+    const { left, top } = lockedScroll;
+    const restore = () => {
+      if (window.scrollX !== left || window.scrollY !== top) {
+        window.scrollTo({ left, top, behavior: "instant" });
+      }
+    };
+    restore();
+    requestAnimationFrame(restore);
+  };
+
+  const activate = (id) => {
+    const pin = $(`.map-pin[data-id="${id}"]`);
+    if (!pin) return;
+    if (state.activePin === pin) hideTip();
+    else showTip(pin);
+    holdScroll();
+  };
+
+  const visiblePins = () => $all(".map-pin", pinsLayer).filter((pin) => !pin.hidden);
+
+  const nearestPin = (event, maxDistance = Infinity) => {
+    let best = null;
+    let bestDist = Infinity;
+    visiblePins().forEach((pin) => {
+      const tri = pin.querySelector(".tri").getBoundingClientRect();
+      const cx = tri.left + tri.width / 2;
+      const cy = tri.top + tri.height / 2;
+      const dist = Math.hypot(event.clientX - cx, event.clientY - cy);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = pin;
+      }
+    });
+    return bestDist <= maxDistance ? best : null;
+  };
+
+  const trianglePin = (event) => {
+    let best = null;
+    let bestDist = Infinity;
+    visiblePins().forEach((pin) => {
+      const tri = pin.querySelector(".tri").getBoundingClientRect();
+      if (
+        event.clientX < tri.left - 2 ||
+        event.clientX > tri.right + 2 ||
+        event.clientY < tri.top - 2 ||
+        event.clientY > tri.bottom + 2
+      ) {
+        return;
+      }
+      const dist = Math.hypot(
+        event.clientX - (tri.left + tri.width / 2),
+        event.clientY - (tri.top + tri.height / 2),
+      );
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = pin;
+      }
+    });
+    return best;
+  };
+
+  const labelPin = (event) => {
+    let best = null;
+    let bestDist = Infinity;
+    visiblePins().forEach((pin) => {
+      const label = pin.querySelector(".pin-label");
+      if (!label || getComputedStyle(label).display === "none") return;
+      const box = label.getBoundingClientRect();
+      if (
+        event.clientX < box.left - 3 ||
+        event.clientX > box.right + 3 ||
+        event.clientY < box.top - 3 ||
+        event.clientY > box.bottom + 3
+      ) {
+        return;
+      }
+      const dist = Math.hypot(
+        event.clientX - (box.left + box.width / 2),
+        event.clientY - (box.top + box.height / 2),
+      );
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = pin;
+      }
+    });
+    return best;
+  };
+
+  const countryPin = (event) => {
+    const map = stage.querySelector(":scope > svg");
+    if (!map || typeof map.createSVGPoint !== "function") return null;
+    const point = map.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const matrix = map.getScreenCTM();
+    if (!matrix) return null;
+    const local = point.matrixTransform(matrix.inverse());
+    const hits = $all(".country.is-visited", map).filter((path) => path.isPointInFill(local));
+    if (!hits.length) return null;
+    const id = ISO_TO_ID[hits[hits.length - 1].dataset.iso];
+    const pin = id ? $(`.map-pin[data-id="${id}"]`) : null;
+    return pin && !pin.hidden ? pin : null;
+  };
+
+  const pinFromMapClick = (event) => {
+    const fromTriangle = trianglePin(event);
+    if (fromTriangle) return fromTriangle;
+    const fromLabel = labelPin(event);
+    if (fromLabel) return fromLabel;
+    const fromCountry = countryPin(event);
+    if (fromCountry) return fromCountry;
+    return nearestPin(event, 18);
+  };
+
+  stage.addEventListener("pointerdown", rememberScroll);
+  chips.addEventListener("pointerdown", rememberScroll);
+
+  stage.addEventListener("click", (event) => {
+    const keyedPin = event.detail === 0 ? event.target.closest(".map-pin") : null;
+    const pin = keyedPin && !keyedPin.hidden ? keyedPin : pinFromMapClick(event);
+    if (!pin) return;
+    event.stopPropagation();
+    if (state.activePin === pin && pin.dataset.locked === "true") {
+      pin.dataset.locked = "false";
+      hideTip();
+    } else {
+      showTip(pin);
+      pin.dataset.locked = "true";
+    }
+    if (event.detail !== 0 && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    holdScroll();
+  });
+
+  $(".map-tip-close").addEventListener("click", (event) => {
+    event.stopPropagation();
+    hideTip();
+  });
+
+  chips.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-id]");
+    if (button) activate(button.dataset.id);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".map-card")) hideTip();
+  });
+
+  const syncPinLabels = () => {
+    const compact = window.matchMedia("(max-width: 768px)").matches;
+    $all(".map-pin").forEach((pin) => {
+      const data = meta.pins.find((item) => item.id === pin.dataset.id);
+      const label = pin.querySelector(".pin-label");
+      label.textContent = compact && data.id === "uk" ? "UK" : data.label;
+    });
+  };
+
+  window.addEventListener("resize", () => {
+    if (state.meta) {
+      syncPinLabels();
+      placePins();
+    }
+  });
+
+  syncPinLabels();
+
+  applyView();
+}
+
+function setupAsiaVideoPreview() {
+  const frame = $(".asia-video");
+  const preview = $(".asia-video-preview");
+  if (!frame || !preview) return;
+
+  const embedSrc = "https://player.vimeo.com/video/49321691?h=b561979a75&dnt=1&muted=1&autoplay=0&loop=0&playsinline=1&controls=1";
+  let player = null;
+  let loading = null;
+  let userPaused = false;
+  let autoPaused = false;
+  let visibleEnough = false;
+
+  const showPreview = () => {
+    preview.hidden = false;
+    frame.classList.remove("is-playing");
+  };
+
+  const hidePreview = () => {
+    preview.hidden = true;
+    frame.classList.add("is-playing");
+  };
+
+  const loadApi = () => new Promise((resolve, reject) => {
+    if (window.Vimeo && window.Vimeo.Player) {
+      resolve();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://player.vimeo.com/api/player.js";
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Vimeo player failed to load"));
+    document.head.appendChild(script);
+  });
+
+  const ensurePlayer = () => {
+    if (player) return Promise.resolve(player);
+    if (loading) return loading;
+    loading = loadApi().then(() => {
+      const iframe = document.createElement("iframe");
+      iframe.src = embedSrc;
+      iframe.width = 560;
+      iframe.height = 318;
+      iframe.title = "Devi Dance";
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.setAttribute("allowfullscreen", "");
+      frame.insertBefore(iframe, preview);
+      player = new Vimeo.Player(iframe);
+      player.on("pause", () => {
+        if (autoPaused || !visibleEnough) return;
+        player.getEnded().then((ended) => {
+          if (!ended) userPaused = true;
+        }).catch(() => {
+          userPaused = true;
+        });
+      });
+      player.on("play", () => {
+        userPaused = false;
+        autoPaused = false;
+      });
+      return player.ready().then(() => player);
+    }).catch((error) => {
+      loading = null;
+      player = null;
+      throw error;
+    });
+    return loading;
+  };
+
+  const playMuted = () => ensurePlayer().then((readyPlayer) => {
+    hidePreview();
+    autoPaused = false;
+    return readyPlayer.setMuted(true)
+      .then(() => readyPlayer.setLoop(false))
+      .then(() => readyPlayer.play());
+  }).catch(() => {
+    showPreview();
+  });
+
+  const pauseForScroll = () => {
+    if (!player) return;
+    autoPaused = true;
+    player.pause().catch(() => {});
+  };
+
+  preview.addEventListener("click", () => {
+    userPaused = false;
+    ensurePlayer().then((readyPlayer) => {
+      hidePreview();
+      return readyPlayer.play();
+    }).catch(() => {
+      showPreview();
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      const nowVisible = entry.intersectionRatio >= 0.5;
+      if (nowVisible && !visibleEnough) {
+        visibleEnough = true;
+        if (!userPaused) playMuted();
+      } else if (!nowVisible && visibleEnough) {
+        visibleEnough = false;
+        pauseForScroll();
+      }
+    }, { threshold: [0, 0.5, 1] });
+    observer.observe(frame);
+  }
+}
+
+function setupTriyoga46Video() {
+  const player = $(".triyoga46-player");
+  const preview = $(".triyoga46-preview");
+  if (!player || !preview) return;
+
+  const embedSrc = "https://www.facebook.com/plugins/video.php?height=317&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1252506683606268%2F&show_text=false&width=560&t=0";
+  let loaded = false;
+
+  const loadPlayer = (autoplay) => {
+    if (loaded) return;
+    loaded = true;
+    const iframe = document.createElement("iframe");
+    iframe.src = autoplay ? `${embedSrc}&autoplay=true&mute=true` : embedSrc;
+    iframe.width = 560;
+    iframe.height = 317;
+    iframe.style.border = "none";
+    iframe.style.overflow = "hidden";
+    iframe.scrolling = "no";
+    iframe.setAttribute("frameborder", "0");
+    iframe.setAttribute("allowfullscreen", "true");
+    iframe.allowFullscreen = true;
+    iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+    iframe.title = "TriYoga 46";
+    player.appendChild(iframe);
+    preview.hidden = true;
+    player.classList.add("is-playing");
+  };
+
+  preview.addEventListener("click", () => loadPlayer(true));
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.intersectionRatio >= 0.5)) loadPlayer(true);
+    }, { threshold: 0.5 });
+    observer.observe(player);
+  }
+}
+
+setupNav();
+setupBackToTop();
+setupLightbox();
+setupAsiaVideoPreview();
+setupTriyoga46Video();
+setupMap().catch((error) => {
+  const stage = $(".map-stage");
+  if (stage) stage.textContent = "The travel map could not be loaded.";
+  console.error(error);
+});
