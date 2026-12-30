@@ -658,12 +658,30 @@ async function setupMap() {
   applyView();
 }
 
-function setupAsiaVideoPreview() {
-  const frame = $(".asia-video");
-  const preview = $(".asia-video-preview");
+function loadVimeoApi() {
+  return new Promise((resolve, reject) => {
+    if (window.Vimeo && window.Vimeo.Player) {
+      resolve();
+      return;
+    }
+    const existing = document.querySelector('script[src="https://player.vimeo.com/api/player.js"]');
+    if (existing) {
+      existing.addEventListener("load", () => resolve());
+      existing.addEventListener("error", () => reject(new Error("Vimeo player failed to load")));
+      if (window.Vimeo && window.Vimeo.Player) resolve();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://player.vimeo.com/api/player.js";
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Vimeo player failed to load"));
+    document.head.appendChild(script);
+  });
+}
+
+function setupVimeoPreview(frame, preview, embedSrc, title, width, height) {
   if (!frame || !preview) return;
 
-  const embedSrc = "https://player.vimeo.com/video/49321691?h=b561979a75&dnt=1&muted=1&autoplay=0&loop=0&playsinline=1&controls=1";
   let player = null;
   let loading = null;
   let userPaused = false;
@@ -680,27 +698,15 @@ function setupAsiaVideoPreview() {
     frame.classList.add("is-playing");
   };
 
-  const loadApi = () => new Promise((resolve, reject) => {
-    if (window.Vimeo && window.Vimeo.Player) {
-      resolve();
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = "https://player.vimeo.com/api/player.js";
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error("Vimeo player failed to load"));
-    document.head.appendChild(script);
-  });
-
   const ensurePlayer = () => {
     if (player) return Promise.resolve(player);
     if (loading) return loading;
-    loading = loadApi().then(() => {
+    loading = loadVimeoApi().then(() => {
       const iframe = document.createElement("iframe");
       iframe.src = embedSrc;
-      iframe.width = 560;
-      iframe.height = 318;
-      iframe.title = "Devi Dance";
+      iframe.width = width;
+      iframe.height = height;
+      iframe.title = title;
       iframe.allow = "autoplay; fullscreen; picture-in-picture";
       iframe.allowFullscreen = true;
       iframe.setAttribute("allowfullscreen", "");
@@ -769,42 +775,26 @@ function setupAsiaVideoPreview() {
   }
 }
 
+function setupAsiaVideoPreview() {
+  setupVimeoPreview(
+    $(".asia-video"),
+    $(".asia-video-preview"),
+    "https://player.vimeo.com/video/49321691?h=b561979a75&dnt=1&muted=1&autoplay=0&loop=0&playsinline=1&controls=1",
+    "Devi Dance",
+    560,
+    318
+  );
+}
+
 function setupTriyoga46Video() {
-  const player = $(".triyoga46-player");
-  const preview = $(".triyoga46-preview");
-  if (!player || !preview) return;
-
-  const embedSrc = "https://www.facebook.com/plugins/video.php?height=317&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1252506683606268%2F&show_text=false&width=560&t=0";
-  let loaded = false;
-
-  const loadPlayer = (autoplay) => {
-    if (loaded) return;
-    loaded = true;
-    const iframe = document.createElement("iframe");
-    iframe.src = autoplay ? `${embedSrc}&autoplay=true&mute=true` : embedSrc;
-    iframe.width = 560;
-    iframe.height = 317;
-    iframe.style.border = "none";
-    iframe.style.overflow = "hidden";
-    iframe.scrolling = "no";
-    iframe.setAttribute("frameborder", "0");
-    iframe.setAttribute("allowfullscreen", "true");
-    iframe.allowFullscreen = true;
-    iframe.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
-    iframe.title = "TriYoga 46";
-    player.appendChild(iframe);
-    preview.hidden = true;
-    player.classList.add("is-playing");
-  };
-
-  preview.addEventListener("click", () => loadPlayer(true));
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.intersectionRatio >= 0.5)) loadPlayer(true);
-    }, { threshold: 0.5 });
-    observer.observe(player);
-  }
+  setupVimeoPreview(
+    $(".triyoga46-player"),
+    $(".triyoga46-preview"),
+    "https://player.vimeo.com/video/1258701067?h=29a1bd86d2&dnt=1&muted=1&autoplay=0&loop=0&playsinline=1&controls=1",
+    "TriYoga 46",
+    560,
+    317
+  );
 }
 
 setupNav();
