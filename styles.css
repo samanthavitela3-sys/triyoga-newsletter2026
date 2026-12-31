@@ -939,10 +939,19 @@ h4 em {
   .photo-compact {
     width: 100%;
   }
+
+  .photo-datta-vani {
+    width: 100%;
+  }
 }
 
 .photo-navaratri {
   width: min(100%, 42rem);
+  margin-inline: auto;
+}
+
+.photo-datta-vani {
+  width: min(100%, 27rem, calc(73vh * 1536 / 2048));
   margin-inline: auto;
 }
 
