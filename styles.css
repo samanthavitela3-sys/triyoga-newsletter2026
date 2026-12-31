@@ -2784,19 +2784,11 @@ h4 em {
   }
 }
 
-#jan-mar {
-  padding-top: 0.4rem;
-}
-
 #jan-mar > .tables {
   margin-top: 0.15rem;
 }
 
 @media (max-width: 768px) {
-  #jan-mar {
-    padding-top: 0.5rem;
-  }
-
   #jan-mar > .tables {
     margin-top: 0.2rem;
   }
