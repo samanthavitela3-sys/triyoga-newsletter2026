@@ -14,14 +14,14 @@ const HIGHLIGHTS = {
   usa: "SoHum retreats in Kentucky (Mar 28–29, May 8–10, Sep 23–27). Dattaji’s tour: Austin, Texas (Jul 6–8); Houston, Texas (Jul 9–12); Allen, Texas – Guru Purnima program (Jul 24–Aug 3); and Fremont, California (Aug 7–9)",
   ireland: "Dattaji tour: Dublin (Jun 14–16) and Music for Meditation (Jun 16)",
   uk: "Dattaji tour: London (Jun 17–18). Southern England Crop Circle Yatra (Jun 17)",
-  germany: "Bad Meinberg TriYoga retreat (Jun 19–25)",
-  switzerland: "Zurich TriYoga retreat (Jun 26–28); Matterhorn (Jun 29); Dattaji tour: Basel (Aug 28–30) and Music for Meditation (Aug 30)",
-  austria: "Vienna TriYoga retreat (Jul 3–5)",
+  germany: "Bad Meinberg: TriYoga retreat (Jun 19–25)",
+  switzerland: "Zurich: TriYoga retreat (Jun 26–28); Matterhorn (Jun 29); Dattaji’s tour in Basel (Aug 28–30; Music for Meditation, Aug 30)",
+  austria: "Vienna: TriYoga retreat (Jul 3–5)",
   greece: "Dattaji tour: Kaliji’s first visit to Greece (Apr 21–28)",
   india: "New Delhi Music for Meditation (Apr 19); the 40th India yatra (May 24–31); Yogini Siromani honor, 2027 Brand Ambassador for the Global Wellbeing Confluence and AYUSH TV interview (Oct 17)",
   taiwan: "Keynote at the 42nd OKIDO International Autumn Festival at Sun Moon Lake (Oct 9–11)",
   korea: "Inauguration of Seoul TriYoga Ashrama (Dec 5)",
-  japan: "Nara TriYoga retreat (Nov 27–29)",
+  japan: "Nara: TriYoga retreat (Nov 27–29)",
 };
 
 const EUROPE_IDS = new Set(["ireland", "uk", "germany", "switzerland", "austria", "greece"]);

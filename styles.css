@@ -483,6 +483,12 @@ h4 em {
   font-size: 0.92rem;
 }
 
+.stat-card .num .label {
+  display: inline;
+  margin: 0 0 0 0.28rem;
+  vertical-align: middle;
+}
+
 .tables {
   display: grid;
   gap: 0.9rem;
@@ -855,6 +861,11 @@ h4 em {
   .photo-compact {
     width: 100%;
   }
+}
+
+.photo-navaratri {
+  width: min(100%, 42rem);
+  margin-inline: auto;
 }
 
 .photo-open {
