@@ -43,7 +43,7 @@ const HIGHLIGHT_LINKS = {
     ["Jun 16", "golden-jubilee"],
   ],
   uk: [
-    ["Jun 17–18", "jump-crop-circle"],
+    ["Jun 17–18", "golden-jubilee"],
     ["Jun 17", "jump-crop-circle"],
   ],
   germany: [["Jun 19–25", "jump-meinberg"]],
