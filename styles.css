@@ -593,8 +593,8 @@ h4 em {
 .map-plane {
   display: block;
   flex: 0 0 auto;
-  width: 12px;
-  height: 11px;
+  width: 14.4px;
+  height: 13.2px;
   color: #e0a825;
   fill: currentColor;
 }
@@ -2371,8 +2371,8 @@ h4 em {
   }
 
   .map-plane {
-    width: 8px;
-    height: 8px;
+    width: 9.6px;
+    height: 9.6px;
   }
 
   .tables {
