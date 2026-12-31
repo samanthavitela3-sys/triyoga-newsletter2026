@@ -292,6 +292,11 @@ main {
 }
 
 @media (max-width: 640px) {
+  .timeline[aria-label="April highlight"] {
+    /* Banner margin already leaves 0.2rem; 1.25rem more makes about 1.45rem before the gold line. */
+    margin-bottom: 1.25rem;
+  }
+
   #sep-oct > .chapter-banner:first-child .eyebrow {
     /* Measured WebKit width is 36.51× font-size; 40.57 leaves a 10% iOS margin. */
     font-size: calc((100vw - 2.3rem) / 40.57);
