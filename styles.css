@@ -596,6 +596,12 @@ h4 em {
   line-height: 1;
 }
 
+@media (min-width: 641px) {
+  .map-plane {
+    font-size: 16.4px;
+  }
+}
+
 .map-toggle {
   display: inline-flex;
   background: var(--paper);
@@ -1936,19 +1942,14 @@ h4 em {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(230px, 280px);
     grid-template-areas:
-      "toolbar toolbar"
-      "map legend"
+      "heading toggle"
+      "miles legend"
       "map chips"
       "map tip";
     column-gap: 1rem;
     row-gap: 0.55rem;
     align-items: start;
     padding: 1rem 1rem 1.05rem;
-  }
-
-  .map-toolbar {
-    grid-area: toolbar;
-    margin-bottom: 0.15rem;
   }
 
   .map-stage,
@@ -1967,8 +1968,31 @@ h4 em {
     aspect-ratio: 142 / 112;
   }
 
+  .map-toolbar,
+  .map-heading {
+    display: contents;
+  }
+
+  .map-toolbar h3 {
+    grid-area: heading;
+    align-self: center;
+  }
+
+  .map-toggle {
+    grid-area: toggle;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .map-miles {
+    grid-area: miles;
+    align-self: center;
+    margin: 0.2rem 0 0;
+  }
+
   .map-legend {
     grid-area: legend;
+    align-self: center;
     margin-top: 0.2rem;
   }
 
