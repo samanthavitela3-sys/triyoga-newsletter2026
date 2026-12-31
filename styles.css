@@ -112,6 +112,13 @@ a:hover {
   color: var(--tangerine-bright);
 }
 
+@media (max-width: 640px) {
+  .siva-facebook-link {
+    font-size: clamp(0.9rem, 4.05vw, 1rem);
+    white-space: nowrap;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: 0.75rem;
