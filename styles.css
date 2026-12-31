@@ -1001,12 +1001,19 @@ h4 em {
 .photo-pair .photo,
 .photo-pair .photo-doc {
   width: 100%;
+  min-width: 0;
   margin-inline: 0;
 }
 
 .photo-pair .photo-open img {
   width: 100%;
   height: auto;
+}
+
+.photo-pair .photo-doc .photo-open img[src="photos/daily-live-555-broadcasts.webp"] {
+  aspect-ratio: 880 / 1100;
+  object-fit: cover;
+  object-position: center;
 }
 
 .photo-doc {
