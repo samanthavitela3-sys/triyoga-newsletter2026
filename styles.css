@@ -991,7 +991,22 @@ h4 em {
 
 .photo-pair {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
+  align-items: start;
+  width: min(100%, calc(22rem + 22rem + 0.75rem));
+  margin-inline: auto;
+}
+
+.photo-pair .photo,
+.photo-pair .photo-doc {
+  width: 100%;
+  margin-inline: 0;
+}
+
+.photo-pair .photo-open img {
+  width: 100%;
+  height: auto;
 }
 
 .photo-doc {
@@ -1326,6 +1341,10 @@ h4 em {
   .photo-doc,
   .photo-doc-page {
     width: min(100%, 18.5rem);
+  }
+
+  .photo-pair .photo-doc {
+    width: 100%;
   }
 
   .asia-media {
@@ -2463,7 +2482,8 @@ h4 em {
 
   .photo-pair {
     justify-content: center;
-    gap: 1rem;
+    gap: 0.4rem;
+    width: 100%;
   }
 
   .quote,
