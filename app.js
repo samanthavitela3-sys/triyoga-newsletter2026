@@ -523,16 +523,29 @@ function flashJumpTarget(target) {
 function jumpToHighlight(id) {
   const target = document.getElementById(id);
   if (!target) return;
-  const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
-  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset());
+  window.scrollTo({ top, behavior: "smooth" });
   let finished = false;
   const finish = () => {
     if (finished) return;
     finished = true;
     flashJumpTarget(target);
   };
+  if (Math.abs(window.scrollY - top) < 2) {
+    finish();
+    return;
+  }
   window.addEventListener("scrollend", finish, { once: true });
-  window.setTimeout(finish, 900);
+  const started = performance.now();
+  const poll = () => {
+    if (finished) return;
+    if (Math.abs(window.scrollY - top) < 2 || performance.now() - started > 4000) {
+      finish();
+      return;
+    }
+    window.setTimeout(poll, 80);
+  };
+  window.setTimeout(poll, 120);
 }
 
 function showTip(pin) {
