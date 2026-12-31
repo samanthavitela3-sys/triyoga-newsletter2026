@@ -18,7 +18,7 @@ const HIGHLIGHTS = {
   switzerland: "Zurich: TriYoga retreat (Jun 26–28); Matterhorn (Jun 29); Dattaji’s tour in Basel (Aug 28–30; Music for Meditation, Aug 30)",
   austria: "Vienna: TriYoga retreat (Jul 3–5)",
   greece: "Dattaji tour: Kaliji’s first visit to Greece (Apr 21–28)",
-  india: "New Delhi Music for Meditation (Apr 19); the 40th India yatra (May 24–31); Yogini Siromani honor, 2027 Brand Ambassador for the Global Wellbeing Confluence and AYUSH TV interview (Oct 17)",
+  india: "New Delhi Music for Meditation (Apr 19)\nKaliji’s 40th India yatra (May 24–31)\nYogini Siromani honor and 2027 Brand Ambassador for the Global Wellbeing Confluence / AYUSH TV interview (Oct 17)",
   taiwan: "Keynote at the 42nd OKIDO International Autumn Festival at Sun Moon Lake (Oct 9–11)",
   korea: "Inauguration of Seoul TriYoga Ashrama (Dec 5)",
   japan: "Nara: TriYoga retreat (Nov 27–29)",
@@ -416,13 +416,32 @@ function hideTip() {
   syncCountryHighlight(null);
 }
 
+function highlightPlain(text) {
+  return String(text || "").split("\n").join("; ");
+}
+
+function setTipDescription(span, text) {
+  const lines = String(text || "").split("\n");
+  span.replaceChildren();
+  if (lines.length === 1) {
+    span.textContent = lines[0];
+    return;
+  }
+  lines.forEach((line) => {
+    const lineEl = document.createElement("span");
+    lineEl.className = "map-tip-line";
+    lineEl.textContent = line;
+    span.appendChild(lineEl);
+  });
+}
+
 function showTip(pin) {
   const tip = $(".map-tip");
   const id = pin.dataset.id;
   const data = state.meta.pins.find((item) => item.id === id);
   tip.hidden = false;
   tip.querySelector("strong").textContent = data.label;
-  tip.querySelector("span").textContent = HIGHLIGHTS[id];
+  setTipDescription(tip.querySelector("span"), HIGHLIGHTS[id]);
   $all(".map-pin").forEach((item) => {
     item.setAttribute("aria-expanded", item === pin ? "true" : "false");
   });
@@ -449,7 +468,7 @@ async function setupMap() {
     button.className = `map-pin${EUROPE_IDS.has(pin.id) ? " is-europe" : ""}`;
     button.dataset.id = pin.id;
     button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", `${pin.label}. ${HIGHLIGHTS[pin.id]}`);
+    button.setAttribute("aria-label", `${pin.label}. ${highlightPlain(HIGHLIGHTS[pin.id])}`);
     button.innerHTML = `<svg class="tri" viewBox="0 0 18 16" aria-hidden="true"><polygon points="9,1.2 16.6,14.6 1.4,14.6"></polygon></svg><span class="pin-label"></span>`;
     button.querySelector(".pin-label").textContent = pin.label;
     pinsLayer.appendChild(button);
