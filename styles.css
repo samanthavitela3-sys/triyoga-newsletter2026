@@ -96,6 +96,8 @@ body {
   font-size: 1.02rem;
   line-height: 1.65;
   overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 img,
@@ -291,7 +293,8 @@ main {
 
 @media (max-width: 640px) {
   #sep-oct > .chapter-banner:first-child .eyebrow {
-    font-size: clamp(0.54rem, 2.3vw, 0.78rem);
+    /* Measured WebKit width is 36.51× font-size; 40.57 leaves a 10% iOS margin. */
+    font-size: calc((100vw - 2.3rem) / 40.57);
     letter-spacing: 0.01em;
     white-space: nowrap;
     -webkit-text-size-adjust: 100%;
