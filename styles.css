@@ -591,15 +591,12 @@ h4 em {
 }
 
 .map-plane {
+  display: block;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 11px;
   color: #e0a825;
-  font-size: 0.95em;
-  line-height: 1;
-}
-
-@media (min-width: 641px) {
-  .map-plane {
-    font-size: 16.4px;
-  }
+  fill: currentColor;
 }
 
 .map-toggle {
@@ -2371,6 +2368,11 @@ h4 em {
     border-left-width: 4px;
     border-right-width: 4px;
     border-bottom-width: 8px;
+  }
+
+  .map-plane {
+    width: 8px;
+    height: 8px;
   }
 
   .tables {
