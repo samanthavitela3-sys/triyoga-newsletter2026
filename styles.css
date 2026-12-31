@@ -790,6 +790,35 @@ h4 em {
   margin-top: 0.28rem;
 }
 
+.map-tip a.map-tip-date {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+.map-tip a.map-tip-date:hover,
+.map-tip a.map-tip-date:focus-visible {
+  color: #ffe7a8;
+}
+
+.jump-highlight {
+  border-radius: 0.35rem;
+  animation: jump-highlight 1.5s ease-out;
+}
+
+@keyframes jump-highlight {
+  0%,
+  30% {
+    background-color: rgba(243, 199, 109, 0.28);
+    box-shadow: 0 0 0 0.38rem rgba(243, 199, 109, 0.2);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0.38rem rgba(243, 199, 109, 0);
+  }
+}
+
 .map-tip-close {
   flex: 0 0 auto;
   width: 36px;

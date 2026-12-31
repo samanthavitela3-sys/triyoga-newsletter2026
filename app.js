@@ -24,6 +24,48 @@ const HIGHLIGHTS = {
   japan: "Nara: TriYoga retreat (Nov 27–29)",
 };
 
+const HIGHLIGHT_LINKS = {
+  canada: [
+    ["Aug 13–15", "golden-jubilee"],
+    ["Aug 19–23", "golden-jubilee"],
+  ],
+  usa: [
+    ["Mar 28–29", "jump-sohum-march"],
+    ["May 8–10", "jump-sohum-may"],
+    ["Sep 23–27", "jump-sohum-september"],
+    ["Jul 6–8", "golden-jubilee"],
+    ["Jul 9–12", "golden-jubilee"],
+    ["Jul 24–Aug 3", "golden-jubilee"],
+    ["Aug 7–9", "golden-jubilee"],
+  ],
+  ireland: [
+    ["Jun 14–16", "golden-jubilee"],
+    ["Jun 16", "golden-jubilee"],
+  ],
+  uk: [
+    ["Jun 17–18", "jump-crop-circle"],
+    ["Jun 17", "jump-crop-circle"],
+  ],
+  germany: [["Jun 19–25", "jump-meinberg"]],
+  switzerland: [
+    ["Jun 26–28", "jump-zurich"],
+    ["Jun 29", "jump-matterhorn"],
+    ["Aug 28–30", "golden-jubilee"],
+    ["Aug 30", "golden-jubilee"],
+  ],
+  austria: [["Jul 3–5", "jump-vienna"]],
+  greece: [["Apr 21–28", "jump-greece"]],
+  india: [
+    ["Apr 19", "jump-greece"],
+    ["May 24–31", "jump-india-yatra"],
+    ["Oct 11–19", "jump-navaratri"],
+    ["Oct 17", "jump-ambassador"],
+  ],
+  taiwan: [["Oct 9–11", "jump-taiwan"]],
+  korea: [["Dec 5", "jump-seoul"]],
+  japan: [["Nov 27–29", "jump-japan"]],
+};
+
 const EUROPE_IDS = new Set(["ireland", "uk", "germany", "switzerland", "austria", "greece"]);
 
 const CHIP_ORDER = [
@@ -420,19 +462,77 @@ function highlightPlain(text) {
   return String(text || "").split("\n").join("; ");
 }
 
-function setTipDescription(span, text) {
+function appendLinkedDates(parent, text, links) {
+  const matches = [];
+  links.forEach(([dateText, targetId]) => {
+    let from = 0;
+    while (from < text.length) {
+      const start = text.indexOf(dateText, from);
+      if (start === -1) break;
+      matches.push({ start, end: start + dateText.length, dateText, targetId });
+      from = start + dateText.length;
+    }
+  });
+  matches.sort((a, b) => a.start - b.start || b.end - a.end);
+  let cursor = 0;
+  matches.forEach((match) => {
+    if (match.start < cursor) return;
+    if (match.start > cursor) {
+      parent.appendChild(document.createTextNode(text.slice(cursor, match.start)));
+    }
+    const link = document.createElement("a");
+    link.className = "map-tip-date";
+    link.href = `#${match.targetId}`;
+    link.textContent = match.dateText;
+    parent.appendChild(link);
+    cursor = match.end;
+  });
+  if (cursor < text.length) {
+    parent.appendChild(document.createTextNode(text.slice(cursor)));
+  }
+}
+
+function setTipDescription(span, text, countryId) {
   const lines = String(text || "").split("\n");
+  const links = HIGHLIGHT_LINKS[countryId] || [];
   span.replaceChildren();
   if (lines.length === 1) {
-    span.textContent = lines[0];
+    appendLinkedDates(span, lines[0], links);
     return;
   }
   lines.forEach((line) => {
     const lineEl = document.createElement("span");
     lineEl.className = "map-tip-line";
-    lineEl.textContent = line;
+    appendLinkedDates(lineEl, line, links);
     span.appendChild(lineEl);
   });
+}
+
+function flashJumpTarget(target) {
+  const mark = target.classList.contains("section")
+    ? target.querySelector(".section-head") || target
+    : target;
+  mark.classList.remove("jump-highlight");
+  void mark.offsetWidth;
+  mark.classList.add("jump-highlight");
+  const clear = () => mark.classList.remove("jump-highlight");
+  mark.addEventListener("animationend", clear, { once: true });
+  window.setTimeout(clear, 1600);
+}
+
+function jumpToHighlight(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    flashJumpTarget(target);
+  };
+  window.addEventListener("scrollend", finish, { once: true });
+  window.setTimeout(finish, 900);
 }
 
 function showTip(pin) {
@@ -441,7 +541,7 @@ function showTip(pin) {
   const data = state.meta.pins.find((item) => item.id === id);
   tip.hidden = false;
   tip.querySelector("strong").textContent = data.label;
-  setTipDescription(tip.querySelector("span"), HIGHLIGHTS[id]);
+  setTipDescription(tip.querySelector("span"), HIGHLIGHTS[id], id);
   $all(".map-pin").forEach((item) => {
     item.setAttribute("aria-expanded", item === pin ? "true" : "false");
   });
@@ -645,6 +745,16 @@ async function setupMap() {
   $(".map-tip-close").addEventListener("click", (event) => {
     event.stopPropagation();
     hideTip();
+  });
+
+  $(".map-tip").addEventListener("click", (event) => {
+    const link = event.target.closest("a.map-tip-date");
+    if (!link) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const id = (link.getAttribute("href") || "").slice(1);
+    hideTip();
+    jumpToHighlight(id);
   });
 
   chips.addEventListener("click", (event) => {
