@@ -117,11 +117,6 @@ a:hover {
     font-size: clamp(0.9rem, 4.05vw, 1rem);
     white-space: nowrap;
   }
-
-  .see-june-link {
-    font-size: clamp(0.92rem, 4.3vw, 1.02rem);
-    white-space: nowrap;
-  }
 }
 
 .skip-link {
