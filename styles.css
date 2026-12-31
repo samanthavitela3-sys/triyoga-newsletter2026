@@ -2626,7 +2626,7 @@ h4 em {
   }
 }
 
-@media (min-width: 769px) {
+@media (min-width: 769px), (max-width: 640px) {
   .collage-ayush {
     grid-template-columns: 1.5fr 1fr;
     grid-template-rows: auto auto;
