@@ -483,6 +483,20 @@ h4 em {
   font-size: 0.92rem;
 }
 
+.glance-mobile-break {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .glance-mobile-break {
+    display: inline;
+  }
+
+  .glance-mobile-nowrap {
+    white-space: nowrap;
+  }
+}
+
 .tables {
   display: grid;
   gap: 0.9rem;
