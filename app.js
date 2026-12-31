@@ -380,8 +380,8 @@ function setupLightbox() {
 
   const open = (button) => {
     lastFocus = button;
-    const collage = button.closest(".collage");
-    gallery = collage ? $all(".photo-open", collage) : [button];
+    const group = button.closest(".collage") || button.closest(".photo-pair");
+    gallery = group ? $all(".photo-open", group) : [button];
     galleryIndex = Math.max(0, gallery.indexOf(button));
     box.hidden = false;
     document.body.style.overflow = "hidden";
