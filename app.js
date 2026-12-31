@@ -108,6 +108,78 @@ function $(selector, root = document) {
   return root.querySelector(selector);
 }
 
+function measureEyebrowTextWidth(eyebrow) {
+  const range = document.createRange();
+  range.selectNodeContents(eyebrow);
+  return range.getBoundingClientRect().width;
+}
+
+function fitSepOctEyebrow() {
+  const banner = document.querySelector("#sep-oct > .chapter-banner:first-child");
+  const eyebrow = banner && banner.querySelector(".eyebrow");
+  if (!banner || !eyebrow) return;
+
+  if (!window.matchMedia("(max-width: 640px)").matches) {
+    eyebrow.style.removeProperty("font-size");
+    eyebrow.style.removeProperty("letter-spacing");
+    return;
+  }
+
+  eyebrow.style.removeProperty("font-size");
+  eyebrow.style.removeProperty("letter-spacing");
+
+  const ruleWidth = banner.getBoundingClientRect().width;
+  let textWidth = measureEyebrowTextWidth(eyebrow);
+  if (!(ruleWidth > 0) || !(textWidth > 0)) return;
+
+  const currentSize = parseFloat(window.getComputedStyle(eyebrow).fontSize);
+  if (!(currentSize > 0)) return;
+
+  eyebrow.style.fontSize = `${currentSize * (ruleWidth / textWidth)}px`;
+
+  const gaps = Math.max(1, (eyebrow.textContent || "").length - 1);
+  for (let i = 0; i < 12; i += 1) {
+    textWidth = measureEyebrowTextWidth(eyebrow);
+    const delta = ruleWidth - textWidth;
+    if (textWidth <= ruleWidth && delta <= 1) break;
+    const spacing = parseFloat(window.getComputedStyle(eyebrow).letterSpacing);
+    const currentSpacing = Number.isFinite(spacing) ? spacing : 0;
+    eyebrow.style.letterSpacing = `${currentSpacing + delta / gaps}px`;
+  }
+
+  let guard = 0;
+  while (measureEyebrowTextWidth(eyebrow) > ruleWidth && guard < 24) {
+    const size = parseFloat(window.getComputedStyle(eyebrow).fontSize);
+    eyebrow.style.fontSize = `${size * 0.998}px`;
+    guard += 1;
+  }
+}
+
+function setupSepOctEyebrowFit() {
+  const run = () => {
+    fitSepOctEyebrow();
+    requestAnimationFrame(fitSepOctEyebrow);
+  };
+  const start = () => {
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(run);
+    } else {
+      run();
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+
+  window.addEventListener("load", run);
+  window.addEventListener("resize", run);
+  window.addEventListener("orientationchange", run);
+  window.matchMedia("(max-width: 640px)").addEventListener("change", run);
+}
+
 function $all(selector, root = document) {
   return [...root.querySelectorAll(selector)];
 }
@@ -942,6 +1014,7 @@ function setupTriyoga46Video() {
 setupNav();
 setupBackToTop();
 setupLightbox();
+setupSepOctEyebrowFit();
 setupAsiaVideoPreview();
 setupTriyoga46Video();
 setupMap().catch((error) => {
