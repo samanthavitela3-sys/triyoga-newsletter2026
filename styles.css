@@ -1235,7 +1235,40 @@ h4 em {
 .cols-may-bottom { grid-template-columns: 0.846fr 0.819fr; }
 .cols-india-top { grid-template-columns: 2.023fr 0.87fr; }
 .cols-india-bottom { grid-template-columns: 0.772fr 1.333fr; }
-.cols-meinberg { grid-template-columns: 1.777fr 0.8fr; }
+.cols-meinberg-top { grid-template-columns: 700fr 1280fr; }
+.cols-meinberg-bottom { grid-template-columns: 1280fr 700fr; }
+
+.collage-meinberg .drive .photo-open img {
+  aspect-ratio: 2048 / 1152;
+  object-fit: cover;
+  object-position: center;
+}
+
+.collage-meinberg .photo:not(.drive) {
+  position: relative;
+  min-height: 0;
+}
+
+.collage-meinberg .photo:not(.drive) .photo-open {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.collage-meinberg .photo:not(.drive) .photo-open img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.collage-meinberg .meinberg-kaliji-seat .photo-open img {
+  object-position: 50% 50%;
+}
+
+.collage-meinberg .meinberg-kaliji-chair .photo-open img {
+  object-position: 50% 0%;
+}
+
 .cols-zurich { grid-template-columns: 1fr 0.712fr; }
 .cols-vienna-top { grid-template-columns: 1.521fr 0.8fr; }
 .cols-vienna-bottom { grid-template-columns: 1.91fr 1.777fr; }
@@ -1324,7 +1357,7 @@ h4 em {
   --sept-gap: 0.4rem;
   --sept-max-h: 540px;
   --sept-left-ratio: 1109 / 2048;
-  --sept-right-stack: calc(1464 / 2000 + 1125 / 2048);
+  --sept-right-stack: calc(1125 / 2048 + 1464 / 2000);
   --sept-wr: calc((100% - var(--sept-gap) * (1 + var(--sept-left-ratio))) / (1 + var(--sept-left-ratio) * var(--sept-right-stack)));
   --sept-wl: calc(100% - var(--sept-gap) - var(--sept-wr));
   width: min(
@@ -1352,13 +1385,13 @@ h4 em {
 .collage-september .pos-top {
   grid-column: 2;
   grid-row: 1;
-  aspect-ratio: 2000 / 1464;
+  aspect-ratio: 2048 / 1125;
 }
 
 .collage-september .pos-bottom {
   grid-column: 2;
   grid-row: 2;
-  aspect-ratio: 2048 / 1125;
+  aspect-ratio: 2000 / 1464;
 }
 
 .collage-september .photo,
