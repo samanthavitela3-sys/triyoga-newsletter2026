@@ -1623,7 +1623,8 @@ h4 em {
   text-align: center;
 }
 
-.site-footer sub {
+.site-footer sub,
+main sub {
   font-size: 0.68em;
   font-weight: 600;
   line-height: 0;
