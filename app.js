@@ -833,7 +833,7 @@ async function setupMap() {
     event.preventDefault();
     event.stopPropagation();
     let id = (link.getAttribute("href") || "").slice(1);
-    if (link.textContent.trim() === "Apr 19" && window.matchMedia("(max-width: 640px)").matches) {
+    if (link.textContent.trim() === "Apr 19" && window.matchMedia("(max-width: 1024px)").matches) {
       id = "jump-april-highlight";
     }
     hideTip();
