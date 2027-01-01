@@ -1,3 +1,16 @@
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+function openAtTop() {
+  if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  window.scrollTo(0, 0);
+}
+
+openAtTop();
+window.addEventListener("load", openAtTop);
+window.addEventListener("pageshow", openAtTop);
+
 const NAV_IDS = [
   "glance",
   "january-march",
@@ -256,13 +269,6 @@ function setupNav() {
       scrollToSection(id);
     });
   });
-
-  if (location.hash) {
-    const id = location.hash.slice(1);
-    if (document.getElementById(id)) {
-      requestAnimationFrame(() => scrollToSection(id, false));
-    }
-  }
 }
 
 function setupBackToTop() {
