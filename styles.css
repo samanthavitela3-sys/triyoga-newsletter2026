@@ -943,23 +943,19 @@ h4 em {
 }
 
 .photo-compact {
-  width: 40%;
+  width: calc((100% - 0.4rem) * 1.5 / 2.636);
   margin-inline: auto;
 }
 
-@media (min-width: 900px) {
-  .photo-compact {
-    width: 52%;
+@media (max-width: 768px) {
+  .photo-datta-vani {
+    width: 100%;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .photo-compact {
-    width: 100%;
-  }
-
-  .photo-datta-vani {
-    width: 100%;
+    width: calc((100% - 0.28rem) * 1.5 / 2.636);
   }
 }
 
