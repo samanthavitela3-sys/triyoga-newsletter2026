@@ -530,7 +530,7 @@ h4 em {
 }
 
 .panel {
-  padding: 0.9rem 0.85rem 0.4rem;
+  padding: 0.9rem 0.85rem 0.32rem;
   background: var(--card-soft);
 }
 
@@ -567,6 +567,10 @@ h4 em {
   font-weight: 600;
   color: var(--tangerine);
   width: 3.2rem;
+}
+
+.cert-table tr:last-child td {
+  border-bottom: none;
 }
 
 .map-card {
@@ -2435,7 +2439,7 @@ h4 em {
 
   .panel {
     min-width: 0;
-    padding: 0.8rem 0.5rem 0.45rem;
+    padding: 0.8rem 0.5rem 0.32rem;
   }
 
   .panel h3 {
