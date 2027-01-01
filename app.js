@@ -526,6 +526,26 @@ function highlightPlain(text) {
   return String(text || "").split("\n").join("; ");
 }
 
+function appendOrdinalText(parent, text) {
+  const pattern = /(\d+)(th)\b/g;
+  let cursor = 0;
+  let match = pattern.exec(text);
+  while (match) {
+    if (match.index > cursor) {
+      parent.appendChild(document.createTextNode(text.slice(cursor, match.index)));
+    }
+    parent.appendChild(document.createTextNode(match[1]));
+    const sup = document.createElement("sup");
+    sup.textContent = "th";
+    parent.appendChild(sup);
+    cursor = match.index + match[0].length;
+    match = pattern.exec(text);
+  }
+  if (cursor < text.length) {
+    parent.appendChild(document.createTextNode(text.slice(cursor)));
+  }
+}
+
 function appendLinkedDates(parent, text, links) {
   const matches = [];
   links.forEach(([dateText, targetId]) => {
@@ -545,7 +565,7 @@ function appendLinkedDates(parent, text, links) {
   matches.forEach((match) => {
     if (match.start < cursor) return;
     if (match.start > cursor) {
-      parent.appendChild(document.createTextNode(text.slice(cursor, match.start)));
+      appendOrdinalText(parent, text.slice(cursor, match.start));
     }
     const link = document.createElement("a");
     link.className = "map-tip-date";
@@ -555,7 +575,7 @@ function appendLinkedDates(parent, text, links) {
     cursor = match.end;
   });
   if (cursor < text.length) {
-    parent.appendChild(document.createTextNode(text.slice(cursor)));
+    appendOrdinalText(parent, text.slice(cursor));
   }
 }
 

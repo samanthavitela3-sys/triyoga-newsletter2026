@@ -366,6 +366,15 @@ h4 {
   text-align: left;
 }
 
+h4 sup {
+  font-size: 0.62em;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.58em;
+}
+
 .story,
 .story p,
 .story li,
@@ -391,6 +400,15 @@ h4 {
 
 p {
   margin: 0 0 0.9rem;
+}
+
+p sup {
+  font-size: 0.62em;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.58em;
 }
 
 .chapter {
@@ -849,6 +867,15 @@ h4 em {
 .map-tip span {
   display: block;
   overflow-wrap: anywhere;
+}
+
+.map-tip sup {
+  font-size: 0.62em;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.58em;
 }
 
 .map-tip .map-tip-line + .map-tip-line {
