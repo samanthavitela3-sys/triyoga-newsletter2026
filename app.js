@@ -33,7 +33,7 @@ const HIGHLIGHTS = {
   greece: "Dattaji tour: Kaliji’s first visit to Greece (Apr 21–28)",
   india: "New Delhi Music for Meditation (Apr 19)\nKaliji’s 40th India yatra (May 24–31)\nNavaratri (Oct 11–19); 2027 Brand Ambassador for the Global Wellbeing Confluence / AYUSH TV interview and Yogini Siromani Citation of Honor (Oct 17)",
   taiwan: "Keynote at the 42nd OKIDO International Autumn Festival at Sun Moon Lake (Oct 9–11)",
-  korea: "Inauguration of Seoul TriYoga Ashrama (Dec 5)",
+  korea: "Inauguration of TriYoga Ashrama Seoul (Dec 5)",
   japan: "Nara: TriYoga retreat (Nov 27–29)",
 };
 
