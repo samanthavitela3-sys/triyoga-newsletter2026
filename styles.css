@@ -1321,8 +1321,9 @@ h4 em {
 .cols-nara-bottom { grid-template-columns: 0.829fr 1.727fr; }
 
 .collage-september {
-  grid-template-columns: 0.78fr 1.02fr 1.36fr;
-  grid-template-rows: auto auto;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  grid-template-rows: 1fr 1fr;
+  height: clamp(480px, 38vw, 540px);
 }
 
 .collage-september .pos-left {
@@ -1330,33 +1331,36 @@ h4 em {
   grid-row: 1 / span 2;
 }
 
-.collage-september .pos-top-middle {
+.collage-september .pos-top {
   grid-column: 2;
   grid-row: 1;
 }
 
-.collage-september .pos-top-right {
-  grid-column: 3;
-  grid-row: 1;
-}
-
 .collage-september .pos-bottom {
-  grid-column: 2 / span 2;
+  grid-column: 2;
   grid-row: 2;
 }
 
-.collage-september .pos-left .photo-open,
-.collage-september .pos-left .photo-open img,
-.collage-september .pos-top-right .photo-open,
-.collage-september .pos-top-right .photo-open img {
+.collage-september .photo {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.collage-september .photo-open,
+.collage-september .photo-open img {
   height: 100%;
 }
 
-.collage-september .pos-top-middle .photo-open,
-.collage-september .pos-top-middle .photo-open img,
-.collage-september .pos-bottom .photo-open,
+.collage-september .pos-left .photo-open img {
+  object-position: 50% 58%;
+}
+
+.collage-september .pos-top .photo-open img {
+  object-position: 50% 16%;
+}
+
 .collage-september .pos-bottom .photo-open img {
-  height: auto;
+  object-position: 50% 48%;
 }
 
 .collage .pos-bottom-center {
@@ -1380,7 +1384,8 @@ h4 em {
   }
 
   .collage-september {
-    grid-template-columns: 0.92fr 1fr 1.28fr;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    height: 340px;
   }
 
   .photo-doc,
