@@ -1321,46 +1321,62 @@ h4 em {
 .cols-nara-bottom { grid-template-columns: 0.829fr 1.727fr; }
 
 .collage-september {
-  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
-  grid-template-rows: 1fr 1fr;
-  height: clamp(480px, 38vw, 540px);
+  --sept-gap: 0.4rem;
+  --sept-max-h: 540px;
+  --sept-left-ratio: 1109 / 2048;
+  --sept-right-stack: calc(1464 / 2000 + 1125 / 2048);
+  --sept-wr: calc((100% - var(--sept-gap) * (1 + var(--sept-left-ratio))) / (1 + var(--sept-left-ratio) * var(--sept-right-stack)));
+  --sept-wl: calc(100% - var(--sept-gap) - var(--sept-wr));
+  width: min(
+    100%,
+    calc(
+      var(--sept-max-h) * var(--sept-left-ratio)
+      + (var(--sept-max-h) - var(--sept-gap)) / var(--sept-right-stack)
+      + var(--sept-gap)
+    )
+  );
+  margin-inline: auto;
+  grid-template-columns: var(--sept-wl) var(--sept-wr);
+  grid-template-rows: auto auto;
+  height: auto;
+  align-items: start;
+  gap: var(--sept-gap);
 }
 
 .collage-september .pos-left {
   grid-column: 1;
   grid-row: 1 / span 2;
+  aspect-ratio: 1109 / 2048;
 }
 
 .collage-september .pos-top {
   grid-column: 2;
   grid-row: 1;
+  aspect-ratio: 2000 / 1464;
 }
 
 .collage-september .pos-bottom {
   grid-column: 2;
   grid-row: 2;
+  aspect-ratio: 2048 / 1125;
 }
 
-.collage-september .photo {
+.collage-september .photo,
+.collage-september .photo-open,
+.collage-september .photo-open img {
+  height: auto;
   min-height: 0;
-  overflow: hidden;
 }
 
 .collage-september .photo-open,
 .collage-september .photo-open img {
-  height: 100%;
+  width: 100%;
 }
 
-.collage-september .pos-left .photo-open img {
-  object-position: 50% 58%;
-}
-
-.collage-september .pos-top .photo-open img {
-  object-position: 50% 16%;
-}
-
-.collage-september .pos-bottom .photo-open img {
-  object-position: 50% 48%;
+.collage-september .photo-open img {
+  object-fit: contain;
+  object-position: center;
+  aspect-ratio: inherit;
 }
 
 .collage .pos-bottom-center {
@@ -1384,8 +1400,8 @@ h4 em {
   }
 
   .collage-september {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-    height: 340px;
+    --sept-gap: 0.28rem;
+    width: 100%;
   }
 
   .photo-doc,
