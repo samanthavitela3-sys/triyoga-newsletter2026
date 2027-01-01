@@ -832,7 +832,10 @@ async function setupMap() {
     if (!link) return;
     event.preventDefault();
     event.stopPropagation();
-    const id = (link.getAttribute("href") || "").slice(1);
+    let id = (link.getAttribute("href") || "").slice(1);
+    if (link.textContent.trim() === "Apr 19" && window.matchMedia("(max-width: 640px)").matches) {
+      id = "jump-april-highlight";
+    }
     hideTip();
     jumpToHighlight(id);
   });
