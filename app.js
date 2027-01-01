@@ -38,33 +38,19 @@ const HIGHLIGHTS = {
 };
 
 const HIGHLIGHT_LINKS = {
-  canada: [
-    ["Aug 13–15", "golden-jubilee"],
-    ["Aug 19–23", "golden-jubilee"],
-  ],
   usa: [
     ["Mar 28–29", "jump-sohum-march"],
     ["May 8–10", "jump-sohum-may"],
     ["Sep 23–27", "jump-sohum-september"],
-    ["Jul 6–8", "golden-jubilee"],
-    ["Jul 9–12", "golden-jubilee"],
-    ["Jul 24–Aug 3", "golden-jubilee"],
-    ["Aug 7–9", "golden-jubilee"],
-  ],
-  ireland: [
-    ["Jun 14–16", "golden-jubilee"],
-    ["Jun 16", "golden-jubilee"],
+    ["Dattaji’s tour", "golden-jubilee"],
   ],
   uk: [
-    ["Jun 17–18", "golden-jubilee"],
     ["Jun 17", "jump-crop-circle"],
   ],
   germany: [["Jun 19–25", "jump-meinberg"]],
   switzerland: [
     ["Jun 26–28", "jump-zurich"],
     ["Jun 29", "jump-matterhorn"],
-    ["Aug 28–30", "golden-jubilee"],
-    ["Aug 30", "golden-jubilee"],
   ],
   austria: [["Jul 3–5", "jump-vienna"]],
   greece: [["Apr 21–28", "jump-greece"]],
@@ -547,7 +533,10 @@ function appendLinkedDates(parent, text, links) {
     while (from < text.length) {
       const start = text.indexOf(dateText, from);
       if (start === -1) break;
-      matches.push({ start, end: start + dateText.length, dateText, targetId });
+      const before = text[start - 1];
+      const after = text[start + dateText.length];
+      const embedded = (before && /[0-9–-]/.test(before)) || (after && /[0-9–-]/.test(after));
+      if (!embedded) matches.push({ start, end: start + dateText.length, dateText, targetId });
       from = start + dateText.length;
     }
   });
