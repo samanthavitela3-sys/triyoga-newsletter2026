@@ -1235,8 +1235,8 @@ h4 em {
 .cols-may-bottom { grid-template-columns: 0.846fr 0.819fr; }
 .cols-india-top { grid-template-columns: 2.023fr 0.87fr; }
 .cols-india-bottom { grid-template-columns: 0.772fr 1.333fr; }
-.cols-meinberg-top { grid-template-columns: 700fr 1280fr; }
-.cols-meinberg-bottom { grid-template-columns: 1280fr 700fr; }
+.cols-meinberg-top { grid-template-columns: 1280fr 700fr; }
+.cols-meinberg-bottom { grid-template-columns: 700fr 1280fr; }
 
 .collage-meinberg .drive .photo-open img {
   aspect-ratio: 2048 / 1152;
