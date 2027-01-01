@@ -291,6 +291,16 @@ main {
   text-transform: uppercase;
 }
 
+.eyebrow sup {
+  font-size: 0.62em;
+  font-weight: 600;
+  line-height: 0;
+  letter-spacing: 0;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.58em;
+}
+
 @media (max-width: 640px) {
   .timeline[aria-label="April highlight"] {
     /* Banner margin already leaves 0.2rem; 1.25rem more makes about 1.45rem before the gold line. */
