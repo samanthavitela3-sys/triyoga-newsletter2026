@@ -1327,6 +1327,12 @@ h4 em {
   height: 100%;
   border: 0;
 }
+
+@media (min-width: 900px) {
+  .triyoga46-player {
+    width: 100%;
+  }
+}
 .cols-crop { grid-template-columns: 0.75fr 1.333fr; }
 .cols-taiwan-top { grid-template-columns: 1.503fr 0.75fr; }
 .cols-taiwan-bottom { grid-template-columns: 1fr 0.882fr 0.675fr; }
