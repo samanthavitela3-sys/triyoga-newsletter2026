@@ -1373,11 +1373,11 @@ h4 em {
 }
 
 .cols-september-top {
-  grid-template-columns: calc(2048 / 1125 * 1fr) calc(1994 / 2048 * 1fr);
+  grid-template-columns: minmax(0, 1.820444fr) minmax(0, 0.973633fr);
 }
 
 .cols-september-bottom {
-  grid-template-columns: calc(2000 / 1464 * 1fr) calc(2048 / 1026 * 1fr);
+  grid-template-columns: minmax(0, 1.366120fr) minmax(0, 1.996101fr);
 }
 
 .collage-september .photo,
@@ -1392,7 +1392,8 @@ h4 em {
   width: 100%;
 }
 
-.collage-september .photo-open img {
+.collage.collage-september .photo-open img {
+  height: auto;
   object-fit: contain;
   object-position: center;
 }
