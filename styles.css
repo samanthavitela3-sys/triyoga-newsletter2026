@@ -1235,39 +1235,8 @@ h4 em {
 .cols-may-bottom { grid-template-columns: 0.846fr 0.819fr; }
 .cols-india-top { grid-template-columns: 2.023fr 0.87fr; }
 .cols-india-bottom { grid-template-columns: 0.772fr 1.333fr; }
-.cols-meinberg-top { grid-template-columns: 1280fr 700fr; }
-.cols-meinberg-bottom { grid-template-columns: 700fr 1280fr; }
-
-.collage-meinberg .drive .photo-open img {
-  aspect-ratio: 2048 / 1152;
-  object-fit: cover;
-  object-position: center;
-}
-
-.collage-meinberg .photo:not(.drive) {
-  position: relative;
-  min-height: 0;
-}
-
-.collage-meinberg .photo:not(.drive) .photo-open {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-}
-
-.collage-meinberg .photo:not(.drive) .photo-open img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.collage-meinberg .meinberg-kaliji-seat .photo-open img {
-  object-position: 50% 50%;
-}
-
-.collage-meinberg .meinberg-kaliji-chair .photo-open img {
-  object-position: 50% 0%;
-}
+.cols-meinberg-top { grid-template-columns: minmax(0, 1600fr) minmax(0, 720fr); }
+.cols-meinberg-bottom { grid-template-columns: minmax(0, 720fr) minmax(0, 1600fr); }
 
 .cols-zurich { grid-template-columns: 1fr 0.712fr; }
 .cols-vienna { grid-template-columns: minmax(0, 1193fr) minmax(0, 441fr); }
@@ -1451,6 +1420,43 @@ h4 em {
   object-position: 50% 50%;
 }
 
+.meinberg-collage-wrap {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.collage-meinberg {
+  --meinberg-max-h: 580px;
+  --meinberg-gap: calc(min(100cqi, calc(var(--meinberg-max-h) * 2340 / 1820)) * 20 / 2340);
+  width: min(100%, calc(var(--meinberg-max-h) * 2340 / 1820));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--meinberg-gap);
+}
+
+.collage-meinberg .collage-row {
+  gap: var(--meinberg-gap);
+}
+
+.collage-meinberg .photo,
+.collage-meinberg .photo-open,
+.collage-meinberg .photo-open img {
+  height: auto;
+  min-height: 0;
+}
+
+.collage-meinberg .photo-open,
+.collage-meinberg .photo-open img {
+  width: 100%;
+}
+
+.collage.collage-meinberg .photo-open img {
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
 .collage .pos-bottom-center {
   width: min(72%, 28rem);
   justify-self: center;
@@ -1487,6 +1493,15 @@ h4 em {
 
   .collage-vienna {
     width: min(100%, calc(var(--vienna-max-h) * 1650 / 1425));
+  }
+
+  .collage-meinberg,
+  .collage-meinberg .collage-row {
+    gap: var(--meinberg-gap);
+  }
+
+  .collage-meinberg {
+    width: min(100%, calc(var(--meinberg-max-h) * 2340 / 1820));
   }
 
   .photo-doc,
