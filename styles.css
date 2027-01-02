@@ -1353,45 +1353,31 @@ h4 em {
 .cols-ayush { grid-template-columns: 1.333fr 1.777fr; }
 .cols-nara-bottom { grid-template-columns: 0.829fr 1.727fr; }
 
+.september-collage-wrap {
+  container-type: inline-size;
+  width: 100%;
+}
+
 .collage-september {
-  --sept-gap: 0.4rem;
   --sept-max-h: 540px;
-  --sept-left-ratio: 1109 / 2048;
-  --sept-right-stack: calc(1125 / 2048 + 1464 / 2000);
-  --sept-wr: calc((100% - var(--sept-gap) * (1 + var(--sept-left-ratio))) / (1 + var(--sept-left-ratio) * var(--sept-right-stack)));
-  --sept-wl: calc(100% - var(--sept-gap) - var(--sept-wr));
-  width: min(
-    100%,
-    calc(
-      var(--sept-max-h) * var(--sept-left-ratio)
-      + (var(--sept-max-h) - var(--sept-gap)) / var(--sept-right-stack)
-      + var(--sept-gap)
-    )
-  );
+  --sept-gap: calc(min(100cqi, calc(var(--sept-max-h) * 2400 / 1580)) * 20 / 2400);
+  width: min(100%, calc(var(--sept-max-h) * 2400 / 1580));
   margin-inline: auto;
-  grid-template-columns: var(--sept-wl) var(--sept-wr);
-  grid-template-rows: auto auto;
-  height: auto;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
   gap: var(--sept-gap);
 }
 
-.collage-september .pos-left {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  aspect-ratio: 1109 / 2048;
+.collage-september .collage-row {
+  gap: var(--sept-gap);
 }
 
-.collage-september .pos-top {
-  grid-column: 2;
-  grid-row: 1;
-  aspect-ratio: 2048 / 1125;
+.cols-september-top {
+  grid-template-columns: calc(2048 / 1125 * 1fr) calc(1994 / 2048 * 1fr);
 }
 
-.collage-september .pos-bottom {
-  grid-column: 2;
-  grid-row: 2;
-  aspect-ratio: 2000 / 1464;
+.cols-september-bottom {
+  grid-template-columns: calc(2000 / 1464 * 1fr) calc(2048 / 1026 * 1fr);
 }
 
 .collage-september .photo,
@@ -1409,7 +1395,6 @@ h4 em {
 .collage-september .photo-open img {
   object-fit: contain;
   object-position: center;
-  aspect-ratio: inherit;
 }
 
 .collage .pos-bottom-center {
@@ -1432,9 +1417,13 @@ h4 em {
     border-radius: 0.32rem;
   }
 
+  .collage-september,
+  .collage-september .collage-row {
+    gap: var(--sept-gap);
+  }
+
   .collage-september {
-    --sept-gap: 0.28rem;
-    width: 100%;
+    width: min(100%, calc(var(--sept-max-h) * 2400 / 1580));
   }
 
   .photo-doc,
