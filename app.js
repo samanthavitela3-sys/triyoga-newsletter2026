@@ -1011,7 +1011,7 @@ function setupAsiaVideoPreview() {
   setupVimeoPreview(
     $(".asia-video"),
     $(".asia-video-preview"),
-    "https://player.vimeo.com/video/49321691?h=b561979a75&dnt=1&muted=1&autoplay=0&loop=0&playsinline=1&controls=1",
+    "https://player.vimeo.com/video/49321691?h=b561979a75&dnt=1&muted=1&autoplay=0&loop=1&playsinline=1&controls=1",
     "Devi Dance",
     560,
     318
@@ -1022,7 +1022,7 @@ function setupTriyoga46Video() {
   setupVimeoPreview(
     $(".triyoga46-player"),
     $(".triyoga46-preview"),
-    "https://player.vimeo.com/video/1258701067?h=29a1bd86d2&dnt=1&muted=1&autoplay=0&loop=0&playsinline=1&controls=1",
+    "https://player.vimeo.com/video/1258701067?h=29a1bd86d2&dnt=1&muted=1&autoplay=0&loop=1&playsinline=1&controls=1",
     "TriYoga 46",
     560,
     317
