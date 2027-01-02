@@ -1270,8 +1270,7 @@ h4 em {
 }
 
 .cols-zurich { grid-template-columns: 1fr 0.712fr; }
-.cols-vienna-top { grid-template-columns: 1.521fr 0.8fr; }
-.cols-vienna-bottom { grid-template-columns: 1.91fr 1.777fr; }
+.cols-vienna { grid-template-columns: minmax(0, 1193fr) minmax(0, 441fr); }
 .cols-jubilee-top { grid-template-columns: 1.499fr 0.575fr 1.359fr; }
 .cols-jubilee-bottom { grid-template-columns: 1.499fr 1.085fr 1.089fr; }
 
@@ -1398,6 +1397,60 @@ h4 em {
   object-position: center;
 }
 
+.vienna-collage-wrap {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.collage-vienna {
+  --vienna-max-h: 590px;
+  --vienna-gap: calc(min(100cqi, calc(var(--vienna-max-h) * 1650 / 1425)) * 16 / 1650);
+  width: min(100%, calc(var(--vienna-max-h) * 1650 / 1425));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vienna-gap);
+}
+
+.collage-vienna .collage-row {
+  gap: var(--vienna-gap);
+}
+
+.collage-vienna .photo,
+.collage-vienna .photo-open,
+.collage-vienna .photo-open img {
+  height: auto;
+  min-height: 0;
+}
+
+.collage-vienna .photo-open,
+.collage-vienna .photo-open img {
+  width: 100%;
+}
+
+.collage.collage-vienna .photo-open img {
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.collage-vienna .vienna-anna {
+  position: relative;
+}
+
+.collage-vienna .vienna-anna .photo-open {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.collage.collage-vienna .vienna-anna .photo-open img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
 .collage .pos-bottom-center {
   width: min(72%, 28rem);
   justify-self: center;
@@ -1425,6 +1478,15 @@ h4 em {
 
   .collage-september {
     width: min(100%, calc(var(--sept-max-h) * 2400 / 1580));
+  }
+
+  .collage-vienna,
+  .collage-vienna .collage-row {
+    gap: var(--vienna-gap);
+  }
+
+  .collage-vienna {
+    width: min(100%, calc(var(--vienna-max-h) * 1650 / 1425));
   }
 
   .photo-doc,
